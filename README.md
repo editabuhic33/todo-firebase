@@ -1,43 +1,41 @@
-# Zadaci – To-Do lista (Firebase)
+# To-Do lista (Firebase)
 
-Seminarski rad br. 3 – Softversko inženjerstvo, 4. razred (IT smjer).
+Treći seminarski rad iz predmeta Softversko inženjerstvo, 4. razred gimnazije (IT smjer).
+Profesor: Admir Demir
 
-## Opis
-Web aplikacija (HTML + CSS + vanilla JavaScript) za vođenje liste zadataka.
-Korisnik se prijavljuje putem **Google računa** (Firebase Authentication), a opcionalno i putem **Facebooka**.
-Nakon prijave vidi svoje ime, email i fotografiju, može dodavati, označavati kao završene, filtrirati i brisati zadatke.
-Zadaci se spremaju u **Cloud Firestore** i vidljivi su samo vlasniku.
+## Kratak opis projekta
+Za ovaj seminarski rad napravila sam web aplikaciju To-Do lista. Napisana je u HTML-u, CSS-u i običnom JavaScriptu (bez frameworka), a koristi Firebase.
 
-## Funkcionalnosti
-- Prijava putem Googlea (+ Facebook, opcionalno) i odjava
-- Prikaz imena, emaila i avatara
-- Zaštićeni dio aplikacije (lista zadataka) vidljiv samo prijavljenima
-- Dodavanje, označavanje, brisanje zadataka, filteri (Svi / Aktivni / Završeni)
-- Responzivan dizajn, podrška za tamni način rada
+Korisnik se prijavljuje preko svog Google računa (Firebase Authentication). Nakon prijave vidi svoje ime, email i profilnu sliku i može se odjaviti. Prijavljeni korisnik može:
+- dodati novi zadatak
+- označiti zadatak kao završen
+- obrisati zadatak
+- filtrirati zadatke (svi, aktivni, završeni)
+- obrisati sve završene zadatke odjednom
 
-## Pokretanje
-1. Na https://console.firebase.google.com napravi projekat i dodaj **Web app**.
-2. **Authentication → Sign-in method** → uključi **Google** (i Facebook, ako ga koristiš).
-3. **Authentication → Settings → Authorized domains** → dodaj `localhost` i `TVOJ_USERNAME.github.io`.
-4. **Firestore Database** → Create database, zatim u kartici *Rules* zalijepi sadržaj `firestore.rules`.
-5. U `app.js` zamijeni `firebaseConfig` svojim podacima.
-6. Pokreni lokalno (ne otvaraj file:// direktno, jer moduli to ne podržavaju):
-   ```bash
-   python -m http.server 8000
-   ```
-   pa otvori http://localhost:8000
+Zadaci se spremaju u Firestore bazu podataka, a svaki korisnik vidi samo svoje zadatke. Lista zadataka je zaštićeni dio aplikacije i vidljiva je tek nakon prijave. Aplikacija je prilagođena i za mobilne uređaje.
 
-## Hosting
-- **Firebase Hosting:** `npm i -g firebase-tools`, `firebase login`, `firebase init hosting`, `firebase deploy`
-- ili **GitHub Pages:** Settings → Pages → Branch `main` / root.
+Dodala sam i prijavu preko Facebooka u kodu (opcionalni dio zadatka), ali za nju je potrebno u Firebase konzoli unijeti Facebook App ID i Secret.
 
-## Live verzija
-https://TVOJ_LINK_OVDJE
+## Kako pokrenuti
+1. Preuzmi ili kloniraj repozitorij.
+2. Aplikaciju je potrebno otvoriti preko lokalnog servera, a ne dvoklikom na `index.html`, jer JavaScript moduli i Google prijava ne rade preko `file://`. Može se koristiti ekstenzija **Live Server** u VS Code-u (desni klik na `index.html`, pa "Open with Live Server"), ili naredba `python -m http.server 8000` pa otvoriti `http://localhost:8000`.
+3. Za vlastiti Firebase projekt potrebno je:
+   - u Firebase konzoli napraviti projekt i dodati Web aplikaciju
+   - u Authentication, Sign-in method, uključiti Google
+   - napraviti Firestore bazu i u Rules zalijepiti sadržaj datoteke `firestore.rules`
+   - u Authentication, Settings, Authorized domains dodati `localhost` i `editabuhic33.github.io`
+   - u `app.js` upisati svoj `firebaseConfig`
 
-## Struktura
-- `index.html` – struktura stranice
-- `style.css` – izgled
-- `app.js` – Firebase Auth + Firestore logika
-- `firestore.rules` – sigurnosna pravila baze
+## Link na live verziju
+https://editabuhic33.github.io/todo-firebase/
 
-Napomena: `apiKey` u Firebase konfiguraciji nije tajna za web aplikacije; podatke štite Firestore pravila.
+## Struktura projekta
+- `index.html` - struktura stranice
+- `style.css` - izgled aplikacije
+- `app.js` - prijava (Firebase Auth) i rad sa zadacima (Firestore)
+- `firestore.rules` - pravila baze, svako čita i piše samo svoje zadatke
+- `firebase.json` - postavke za Firebase Hosting
+
+## Autor
+Edita Buhić
