@@ -10,12 +10,13 @@ import {
 
 // 1) ZAMIJENI svojim podacima iz Firebase konzole (Project settings → Your apps → Web app)
 const firebaseConfig = {
-  apiKey: "TVOJ_API_KEY",
-  authDomain: "TVOJ_PROJEKT.firebaseapp.com",
-  projectId: "TVOJ_PROJEKT",
-  storageBucket: "TVOJ_PROJEKT.appspot.com",
-  messagingSenderId: "TVOJ_SENDER_ID",
-  appId: "TVOJ_APP_ID"
+  apiKey: "AIzaSyDCOeTisEOIsvRgTi3mOLMGUEqHL6OlOGE",
+  authDomain: "projekt-fe9e4.firebaseapp.com",
+  projectId: "projekt-fe9e4",
+  storageBucket: "projekt-fe9e4.firebasestorage.app",
+  messagingSenderId: "484554949300",
+  appId: "1:484554949300:web:5d092fcaf03bb23f6e4de1",
+  measurementId: "G-5HD3T45SX3"
 };
 
 const app = initializeApp(firebaseConfig);
