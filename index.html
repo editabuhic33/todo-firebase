@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zadaci – To-Do lista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Zadaci</h1>
+    <div id="user-box" class="user-box" hidden>
+      <img id="user-photo" alt="" referrerpolicy="no-referrer">
+      <div class="user-text">
+        <strong id="user-name"></strong>
+        <span id="user-email"></span>
+      </div>
+      <button id="logout-btn" class="btn ghost">Odjava</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Javni dio: vidi se samo kad korisnik NIJE prijavljen -->
+    <section id="login-view" class="login">
+      <h2>Sve što trebaš uraditi, na jednom mjestu.</h2>
+      <p>Prijavi se i vodi vlastitu listu zadataka. Vidiš je samo ti, na bilo kojem uređaju.</p>
+      <button id="google-btn" class="btn primary">Prijavi se putem Googlea</button>
+      <button id="facebook-btn" class="btn fb">Prijavi se putem Facebooka</button>
+      <p id="auth-error" class="error" role="alert"></p>
+    </section>
+
+    <!-- Zaštićeni dio: vidi se samo nakon prijave -->
+    <section id="app-view" hidden>
+      <form id="task-form" class="task-form">
+        <label for="task-input" class="sr-only">Novi zadatak</label>
+        <input id="task-input" type="text" maxlength="120" placeholder="Šta treba uraditi?" autocomplete="off" required>
+        <button class="btn primary" type="submit">Dodaj zadatak</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter zadataka">
+          <button class="filter active" data-filter="all">Svi</button>
+          <button class="filter" data-filter="open">Aktivni</button>
+          <button class="filter" data-filter="done">Završeni</button>
+        </div>
+        <span id="counter" class="counter"></span>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty" class="empty" hidden>Nema zadataka. Upiši prvi u polje iznad.</p>
+      <button id="clear-done" class="btn ghost small" hidden>Obriši završene</button>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
